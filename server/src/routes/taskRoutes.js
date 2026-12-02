@@ -88,7 +88,10 @@ router.patch("/:id", async (req, res, next) => {
         const task = await Task.findByIdAndUpdate(
             id,
             updates,
-            { new: true, runValidators: true }
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
         );
 
         if (!task) {
